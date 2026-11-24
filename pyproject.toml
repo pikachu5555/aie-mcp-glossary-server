@@ -1,0 +1,16 @@
+[project]
+name = "aie-mcp-glossary-server"
+version = "0.1.0"
+description = "AIエンジニアリング用語集を公開する MCP サーバー（AIエンジニアリング実践講座2026 最終課題）"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.0,<2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
