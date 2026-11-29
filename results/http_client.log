@@ -1,0 +1,14 @@
+=== HTTP 経由の tools/list（http://127.0.0.1:8000/mcp） ===
+- search_glossary
+- get_term
+- make_quiz
+- list_terms
+--- search_glossary({'query': '評価'}) isError: False
+{
+  "term": "ツールの評価",
+  "definition": "課題・モデル・プロンプトを固定し、ツールだけを変えて成功率などの数値で比べること。"
+}
+{
+  "term": "構造化出力",
+  "definition": "モデルの出力を、決められた形式（JSONなど）に沿った形で得る仕組み。"
+}

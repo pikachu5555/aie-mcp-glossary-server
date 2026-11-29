@@ -1,0 +1,30 @@
+INFO:     Started server process [11240]
+INFO:     Waiting for application startup.
+StreamableHTTP session manager started
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+Created new transport with session ID: e7df3652590443e2899db19301d28f5a
+INFO:     127.0.0.1:51774 - "POST /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51776 - "POST /mcp HTTP/1.1" 202 Accepted
+INFO:     127.0.0.1:51780 - "GET /mcp HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51786 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type ListToolsRequest
+INFO:     127.0.0.1:51792 - "POST /mcp HTTP/1.1" 200 OK
+Processing request of type CallToolRequest
+Terminating session: e7df3652590443e2899db19301d28f5a
+INFO:     127.0.0.1:51806 - "DELETE /mcp HTTP/1.1" 200 OK
+Error in standalone SSE writer
+Traceback (most recent call last):
+  File "/home/hatch/workspace/aie6_final/.venv/lib/python3.12/site-packages/mcp/server/streamable_http.py", line 765, in standalone_sse_writer
+    async for event_message in standalone_stream_reader:
+  File "/home/hatch/workspace/aie6_final/.venv/lib/python3.12/site-packages/anyio/abc/_streams.py", line 37, in __anext__
+    return await self.receive()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/aie6_final/.venv/lib/python3.12/site-packages/anyio/streams/memory.py", line 141, in receive
+    raise ClosedResourceError from None
+anyio.ClosedResourceError
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+StreamableHTTP session manager shutting down
+INFO:     Application shutdown complete.
+INFO:     Finished server process [11240]

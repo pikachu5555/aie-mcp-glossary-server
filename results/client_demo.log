@@ -1,0 +1,71 @@
+=== tools/list（モデルに見えているツール） ===
+- search_glossary  args=['query']
+  説明: AIエンジニアリング用語集をキーワードで検索する。引数 query には、用語名の一部、読み、または定義に含まれそうな言葉を1つ渡す（部分一致で探すので、文ではなく単語がよい）。戻り値は用語名と定義の要約の一覧で、ヒットしなければ空のリストが返る。正確な用語名が既に分かっていて詳細が欲しい場合は get_term を使うこと。
+- get_term  args=['term']
+  説明: 用語の詳細を取得する。
+
+    引数 term には用語名を正確に渡す（例: "MCP"、"RAG"）。
+    定義・詳細説明・関連する講義回・関連用語を返す。
+    登録されていない用語を渡すと、登録済み用語の一覧を含むエラーが返る。
+    
+- make_quiz  args=['term', 'num_choices']
+  説明: 用語の定義を当てる選択式クイズを1問作る。
+
+    引数 term は対象の用語名、num_choices は選択肢の数（3〜5、既定4）。
+    選択肢は定義文で、正解の位置は answer_index（0始まり）で返す。
+    範囲外の num_choices や未登録の用語では、理由の分かるエラーが返る。
+    
+- list_terms  args=[]
+  説明: 用語集に登録されている用語名の一覧を返す。
+
+=== ツール呼び出しトレース ===
+--- search_glossary({'query': 'MCP'})
+    isError: False
+    {
+      "term": "ツール",
+      "definition": "モデルの外で計算や照会を行う道具。モデルが名前・説明・引数を見て、どれをどんな引数で呼ぶかを選ぶ。"
+    }
+    {
+      "term": "MCP",
+      "definition": "Model Context Protocol の略。ツールをサーバーとして切り出し、クライアント（ホスト）から共通の手順で使うための公開仕様。"
+    }
+    {
+      "term": "権限管理",
+      "definition": "ツールやサーバーが、誰に・どの操作まで許すかを決めて守る仕組み。"
+    }
+--- get_term({'term': 'A2A'})
+    isError: False
+    {
+      "definition": "Agent2Agent の略。別の組織や会社のエージェントに仕事を依頼するための取り決め。",
+      "details": "相手が何を引き受けるかは Agent Card で知り、条件は Message に書いて渡す。時間のかかる依頼は Task で進み具合を追い、成果物は Artifact で受け取る。「完了」は相手の申告なので、届いた成果物を依頼条件と照合する必要がある。",
+      "lecture": "第6回",
+      "reading": "えーつーえー",
+      "related": [
+        "MCP",
+        "エージェント",
+        "サブエージェント"
+      ],
+      "term": "A2A"
+    }
+--- make_quiz({'term': 'MCP', 'num_choices': 4})
+    isError: False
+    {
+      "question": "次の説明に当てはまる用語はどれか。\nModel Context Protocol の略。ツールをサーバーとして切り出し、クライアント（ホスト）から共通の手順で使うための公開仕様。",
+      "choices": [
+        "Model Context Protocol の略。ツールをサーバーとして切り出し、クライアント（ホスト）から共通の手順で使うための公開仕様。",
+        "Retrieval-Augmented Generation の略。質問に関連する文書を検索で取り出し、その内容を根拠としてモデルに回答させる方式。",
+        "モデルが一度に読み取れる入力の範囲と、その中身全体のこと。",
+        "モデルの出力を、決められた形式（JSONなど）に沿った形で得る仕組み。"
+      ],
+      "answer_index": 0,
+      "answer_term": "MCP",
+      "note": "選択肢は定義文そのもの。answer_index は0始まり。"
+    }
+
+=== エラーの見え方 ===
+--- get_term({'term': '量子コンピュータ'})  # 未登録
+    isError: True
+    Error executing tool get_term: 用語『量子コンピュータ』は用語集に登録されていません。登録済みの用語: エージェント、ツール、MCP、A2A、ハーネス、RAG、ベクトル検索、埋め込み、ツールの評価、サブエージェント、権限管理、プロンプト、コンテキスト、構造化出力
+--- make_quiz({'term': 'MCP', 'num_choices': 9})  # 範囲外
+    isError: True
+    Error executing tool make_quiz: num_choices は 3〜5 で指定してください（受け取った値: 9）
