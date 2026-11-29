@@ -1,0 +1,1 @@
+{"servers":{"aie-glossary":{"args":["run","python","-m","src.server"],"command":"uv","type":"stdio"}}}
